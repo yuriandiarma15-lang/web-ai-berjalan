@@ -498,7 +498,7 @@ export default function App() {
           color: #e7c477 !important;
           background: linear-gradient(
             135deg,
-            rgba(218,174,83,.09),
+                        rgba(218,174,83,.09),
             rgba(218,174,83,.025)
           );
           border: 1px solid rgba(218,174,83,.55);
@@ -846,22 +846,11 @@ export default function App() {
 
         </section>
 
-        {/* 02 VIRTUAL OFFICE */}
+        {/* 02 PILIHAN PAKET */}
 
         <section className="section">
           <SectionHeader
             n="02"
-            title={t.officeSectionTitle}
-          />
-
-          <Office intro={t.officeIntro} />
-        </section>
-
-        {/* 03 PILIHAN PAKET */}
-
-        <section className="section">
-          <SectionHeader
-            n="03"
             title={x.pricingTitle}
           />
 
@@ -917,6 +906,17 @@ export default function App() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* 03 VIRTUAL OFFICE */}
+
+        <section className="section">
+          <SectionHeader
+            n="03"
+            title={t.officeSectionTitle}
+          />
+
+          <Office intro={t.officeIntro} />
         </section>
 
         {/* DISCLAIMER */}
