@@ -13,7 +13,7 @@ const PORTFOLIO_URL =
 const CLICK_API = "/api/clicks";
 
 /* =================================================
-   PAKET
+   PILIHAN PAKET
 ================================================= */
 
 const PACKAGES = [
@@ -21,7 +21,7 @@ const PACKAGES = [
     id: "1month",
     start: "1month",
     name: "FREE",
-    price: "FREE",
+    price: "GRATIS",
     duration: {
       id: "1 Bulan",
       en: "1 Month",
@@ -38,7 +38,7 @@ const PACKAGES = [
         "🤖 Automated signals from 07:00 – 02:00 WIB (up to 20 signals)",
         "📊 Detailed analysis for every released signal",
         "📚 Access to exclusive trading materials",
-        "🤝 Exclusively for Valetax partners",
+        "🤝 Exclusively for Valetax Partners",
       ],
       zh: [
         "🤖 自动信号：07:00 – 次日02:00 WIB（最多20个信号）",
@@ -89,7 +89,7 @@ const PACKAGES = [
     featured: true,
     duration: {
       id: "12 Bulan",
-      en: "12 Bulan",
+      en: "12 Months",
       zh: "12个月",
     },
     features: {
@@ -162,10 +162,6 @@ const PACKAGES = [
 
 const EXTRA = {
   id: {
-    brokerTitle: "BEBAS BROKER TANPA IB",
-    brokerText:
-      "Gunakan broker apa pun yang menyediakan XAUUSD. Tidak perlu mendaftar melalui link IB tertentu.",
-    brokerFeature: "Bebas Broker, Tanpa IB",
     pricingTitle: "Pilih Paket",
     popular: "TERLARIS",
     buy: "AKTIFKAN AI ASSISTANT — KLIK DI SINI",
@@ -176,10 +172,6 @@ const EXTRA = {
   },
 
   en: {
-    brokerTitle: "ANY BROKER, NO IB",
-    brokerText:
-      "Use any broker that offers XAUUSD. No need to register through a specific IB link.",
-    brokerFeature: "Any Broker, No IB",
     pricingTitle: "Choose a Plan",
     popular: "BEST SELLER",
     buy: "ACTIVATE AI ASSISTANT — CLICK HERE",
@@ -190,13 +182,9 @@ const EXTRA = {
   },
 
   zh: {
-    brokerTitle: "不限券商，无需 IB",
-    brokerText:
-      "可使用任何提供 XAUUSD 的券商，无需通过指定 IB 链接注册。",
-    brokerFeature: "不限券商，无需 IB",
     pricingTitle: "选择套餐",
     popular: "最受欢迎",
-    buy: "立即启用 AI 助手 — 点击这里",
+    buy: "激活 AI 助手 — 点击这里",
     requirement2:
       "可使用任何提供 XAUUSD 产品的券商，无需 IB。",
     mainCTA: "联系 Telegram 管理员咨询",
@@ -449,32 +437,6 @@ export default function App() {
   return (
     <>
       <style>{`
-
-        /* VALTAX FREE PARTNER */
-
-        .valetax-partner {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          margin: 8px 0 14px;
-          color: #d9e5dc;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: .35px;
-          flex-wrap: wrap;
-        }
-
-        .valetax-partner img {
-          display: block;
-          width: 76px;
-          max-height: 22px;
-          object-fit: contain;
-          padding: 3px 6px;
-          border-radius: 5px;
-          background: #fff;
-        }
-
         /* PREMIUM GOLD CTA */
 
         .premium-cta {
@@ -650,7 +612,6 @@ export default function App() {
             font-size: 20px;
           }
         }
-
       `}</style>
 
       {/* BACKGROUND */}
@@ -737,24 +698,6 @@ export default function App() {
           </p>
         </section>
 
-        {/* BEBAS BROKER TANPA IB */}
-
-        <section className="broker-banner reveal delay-1">
-          <div className="broker-icon">
-            ✓
-          </div>
-
-          <div>
-            <div className="broker-title">
-              {x.brokerTitle}
-            </div>
-
-            <div className="broker-text">
-              {x.brokerText}
-            </div>
-          </div>
-        </section>
-
         {/* 01 SYARAT PENGGUNAAN */}
 
         <section className="section">
@@ -783,7 +726,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* CTA UTAMA */}
+        {/* CTA UTAMA - PREMIUM GOLD DESIGN */}
 
         <section className="premium-cta">
 
@@ -887,7 +830,8 @@ export default function App() {
               <div
                 className={
                   "reg-card" +
-                  (pkg.featured ? " featured" : "")
+                  (pkg.featured ? " featured" : "") +
+                  (pkg.id === "1month" ? " free-package" : "")
                 }
                 key={pkg.id}
               >
@@ -905,29 +849,19 @@ export default function App() {
                   {pkg.duration[lang] || pkg.duration.id}
                 </div>
 
-                {/* LOGO VALETAX KHUSUS FREE */}
-
-                {pkg.id === "1month" && (
-                  <div className="valetax-partner">
-                    <img
-                      src="https://valetax.com/wp-content/uploads/valetax_logo_full.svg"
-                      alt="Valetax"
-                      loading="lazy"
-                    />
-
-                    <span>
-                      {lang === "en"
-                        ? "FREE — Valetax Partner Requirement"
-                        : lang === "zh"
-                        ? "免费 — 需成为 Valetax 合作伙伴"
-                        : "FREE — Syarat Mitra Valetax"}
-                    </span>
-                  </div>
-                )}
-
                 <div className="price">
                   {pkg.price}
                 </div>
+
+                {pkg.id === "1month" && (
+                  <div className="free-package-note">
+                    {lang === "en"
+                      ? "For Valetax Partners"
+                      : lang === "zh"
+                      ? "仅限 Valetax 合作伙伴"
+                      : "Khusus Mitra Valetax"}
+                  </div>
+                )}
 
                 <div className="package-features">
                   {(pkg.features[lang] || pkg.features.id).map(
@@ -941,8 +875,6 @@ export default function App() {
                     )
                   )}
                 </div>
-
-                {/* TOMBOL AKTIVASI */}
 
                 <a
                   className="reg-button"
