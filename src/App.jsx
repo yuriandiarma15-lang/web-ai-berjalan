@@ -18,6 +18,35 @@ const CLICK_API = "/api/clicks";
 
 const PACKAGES = [
   {
+    id: "trial",
+    start: null,
+    name: "FREE TRIAL",
+    price: "GRATIS",
+    duration: {
+      id: "Mode Trial",
+      en: "Trial Mode",
+      zh: "试用模式",
+    },
+    features: {
+      id: [
+        "🎁 Mode Trial khusus buat kalian yang belum pernah Aktifkan AI Assistant Gold nya",
+        "🤖 Akses signal otomatis dan analisa SMC",
+        "📊 Detail analisa dari setiap signal",
+      ],
+      en: [
+        "🎁 Trial mode for those who have never activated AI Assistant Gold",
+        "🤖 Access to automated signals and SMC analysis",
+        "📊 Detailed analysis for every signal",
+      ],
+      zh: [
+        "🎁 专为从未激活过 AI Assistant Gold 的用户提供的试用模式",
+        "🤖 自动信号和 SMC 分析",
+        "📊 每个交易信号的详细分析",
+      ],
+    },
+  },
+
+  {
     id: "1month",
     start: "1month",
     name: "BASIC",
@@ -864,10 +893,18 @@ export default function App() {
 
                 <a
                   className="reg-button"
-                  href={`${BOT_LINK}?start=${pkg.start}`}
+                  href={
+                    pkg.id === "trial"
+                      ? BOT_LINK
+                      : `${BOT_LINK}?start=${pkg.start}`
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={track("paid")}
+                  onClick={
+                    pkg.id === "trial"
+                      ? undefined
+                      : track("paid")
+                  }
                 >
                   {x.buy}
                 </a>
