@@ -20,8 +20,8 @@ const PACKAGES = [
   {
     id: "1month",
     start: "1month",
-    name: "FREE",
-    price: "GRATIS",
+    name: "BASIC",
+    price: "Rp300.000",
     duration: {
       id: "1 Bulan",
       en: "1 Month",
@@ -726,7 +726,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* CTA UTAMA - PREMIUM GOLD DESIGN */}
+        {/* CTA UTAMA */}
 
         <section className="premium-cta">
 
@@ -830,8 +830,7 @@ export default function App() {
               <div
                 className={
                   "reg-card" +
-                  (pkg.featured ? " featured" : "") +
-                  (pkg.id === "1month" ? " free-package" : "")
+                  (pkg.featured ? " featured" : "")
                 }
                 key={pkg.id}
               >
