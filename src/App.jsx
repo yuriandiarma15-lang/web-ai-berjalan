@@ -32,19 +32,16 @@ const PACKAGES = [
         "🤖 Signal otomatis pukul 07.00 – 02.00 WIB (hingga 20 signal)",
         "📊 Detail analisa dari setiap signal yang dikeluarkan",
         "📚 Akses materi trading eksklusif",
-        "🤝 Khusus pengguna yang menjadi Mitra Valetax",
       ],
       en: [
         "🤖 Automated signals from 07:00 – 02:00 WIB (up to 20 signals)",
         "📊 Detailed analysis for every released signal",
         "📚 Access to exclusive trading materials",
-        "🤝 Exclusively for Valetax Partners",
       ],
       zh: [
         "🤖 自动信号：07:00 – 次日02:00 WIB（最多20个信号）",
         "📊 每个交易信号均提供详细分析",
         "📚 专属交易学习资料",
-        "🤝 仅限 Valetax 合作伙伴使用",
       ],
     },
   },
@@ -852,16 +849,6 @@ export default function App() {
                   {pkg.price}
                 </div>
 
-                {pkg.id === "1month" && (
-                  <div className="free-package-note">
-                    {lang === "en"
-                      ? "For Valetax Partners"
-                      : lang === "zh"
-                      ? "仅限 Valetax 合作伙伴"
-                      : "Khusus Mitra Valetax"}
-                  </div>
-                )}
-
                 <div className="package-features">
                   {(pkg.features[lang] || pkg.features.id).map(
                     (feature, index) => (
@@ -877,18 +864,10 @@ export default function App() {
 
                 <a
                   className="reg-button"
-                  href={
-                    pkg.id === "1month"
-                      ? ADMIN_LINK
-                      : `${BOT_LINK}?start=${pkg.start}`
-                  }
+                  href={`${BOT_LINK}?start=${pkg.start}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={
-                    pkg.id === "1month"
-                      ? undefined
-                      : track("paid")
-                  }
+                  onClick={track("paid")}
                 >
                   {x.buy}
                 </a>
