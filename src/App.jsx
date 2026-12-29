@@ -12,40 +12,20 @@ const PORTFOLIO_URL =
 
 const CLICK_API = "/api/clicks";
 
+const EA_ACTIVATION_URL =
+  `${ADMIN_LINK}?text=${encodeURIComponent("mau aktifkan EA")}`;
+
+/* PROMO BASIC + EA BERAKHIR 31 DESEMBER 2026 */
+
+const PROMO_END = new Date("2027-01-01T00:00:00+07:00");
+
+const isPromoActive = () => new Date() < PROMO_END;
+
 /* =================================================
    PILIHAN PAKET
 ================================================= */
 
 const PACKAGES = [
-  {
-    id: "trial",
-    start: null,
-    name: "FREE TRIAL",
-    price: "GRATIS",
-    duration: {
-      id: "Mode Trial",
-      en: "Trial Mode",
-      zh: "试用模式",
-    },
-    features: {
-      id: [
-        "🎁 Mode Trial khusus buat kalian yang belum pernah Aktifkan AI Assistant Gold nya",
-        "🤖 Akses signal otomatis dan analisa SMC",
-        "📊 Detail analisa dari setiap signal",
-      ],
-      en: [
-        "🎁 Trial mode for those who have never activated AI Assistant Gold",
-        "🤖 Access to automated signals and SMC analysis",
-        "📊 Detailed analysis for every signal",
-      ],
-      zh: [
-        "🎁 专为从未激活过 AI Assistant Gold 的用户提供的试用模式",
-        "🤖 自动信号和 SMC 分析",
-        "📊 每个交易信号的详细分析",
-      ],
-    },
-  },
-
   {
     id: "1month",
     start: "1month",
@@ -71,6 +51,84 @@ const PACKAGES = [
         "🤖 自动信号：07:00 – 次日02:00 WIB（最多20个信号）",
         "📊 每个交易信号均提供详细分析",
         "📚 专属交易学习资料",
+      ],
+    },
+  },
+
+  {
+    id: "ea",
+    name: "EA AUTO TRADING",
+    price: "Rp600.000",
+    duration: {
+      id: "1 Bulan",
+      en: "1 Month",
+      zh: "1个月",
+    },
+    activationUrl: EA_ACTIVATION_URL,
+    features: {
+      id: [
+        "🤖 EA melakukan ENTRY OTOMATIS melalui MT5",
+        "📡 Entry mengikuti signal dari AI Assistant",
+        "⚡ Eksekusi trading otomatis tanpa entry manual",
+        "📊 Mengikuti arah BUY dan SELL dari signal AI",
+        "🔗 Membutuhkan akun MetaTrader 5 (MT5)",
+      ],
+      en: [
+        "🤖 EA performs AUTOMATIC ENTRIES through MT5",
+        "📡 Entries follow AI Assistant signals",
+        "⚡ Automated trading execution without manual entry",
+        "📊 Follows BUY and SELL signals from AI",
+        "🔗 Requires a MetaTrader 5 (MT5) account",
+      ],
+      zh: [
+        "🤖 EA通过MT5自动开仓",
+        "📡 根据AI Assistant信号执行交易",
+        "⚡ 自动执行交易，无需手动开仓",
+        "📊 根据AI的买入和卖出信号操作",
+        "🔗 需要MetaTrader 5账户",
+      ],
+    },
+  },
+
+  {
+    id: "basic_ea",
+    name: "BASIC + EA",
+    price: "Rp750.000",
+    duration: {
+      id: "1 Bulan",
+      en: "1 Month",
+      zh: "1个月",
+    },
+    featured: true,
+    limitedOffer: true,
+    activationUrl: EA_ACTIVATION_URL,
+    features: {
+      id: [
+        "👑 Semua fasilitas paket BASIC",
+        "🤖 EA melakukan ENTRY OTOMATIS melalui MT5",
+        "📡 Entry mengikuti signal dari AI Assistant",
+        "⚡ Eksekusi trading otomatis tanpa entry manual",
+        "📊 Detail analisa setiap signal AI",
+        "📚 Akses materi trading eksklusif",
+        "🔗 Integrasi dengan MetaTrader 5",
+      ],
+      en: [
+        "👑 All BASIC package benefits",
+        "🤖 EA performs AUTOMATIC ENTRIES through MT5",
+        "📡 Entries follow AI Assistant signals",
+        "⚡ Automated trading execution",
+        "📊 Detailed AI signal analysis",
+        "📚 Exclusive trading materials",
+        "🔗 MetaTrader 5 integration",
+      ],
+      zh: [
+        "👑 包含所有BASIC套餐权益",
+        "🤖 EA通过MT5自动开仓",
+        "📡 根据AI Assistant信号执行交易",
+        "⚡ 自动执行交易",
+        "📊 AI信号详细分析",
+        "📚 专属交易学习资料",
+        "🔗 集成MetaTrader 5",
       ],
     },
   },
@@ -112,7 +170,6 @@ const PACKAGES = [
     start: "12month",
     name: "ELITE",
     price: "Rp900.000",
-    featured: true,
     duration: {
       id: "12 Bulan",
       en: "12 Months",
@@ -358,16 +415,8 @@ function NetworkBackground() {
         ctx.fill();
       });
 
-      for (
-        let i = 0;
-        i < particles.length;
-        i++
-      ) {
-        for (
-          let j = i + 1;
-          j < particles.length;
-          j++
-        ) {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
           const a = particles[i];
           const b = particles[j];
 
@@ -446,6 +495,16 @@ export default function App() {
   const t = translations[lang] || translations.id;
   const x = EXTRA[lang] || EXTRA.id;
 
+  const [promoActive, setPromoActive] = useState(isPromoActive);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPromoActive(isPromoActive());
+    }, 30000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   useEffect(() => {
     document.documentElement.lang =
       lang === "zh" ? "zh-CN" : lang;
@@ -460,9 +519,14 @@ export default function App() {
     }
   }, [lang]);
 
+  const visiblePackages = PACKAGES.filter(
+    (pkg) => !pkg.limitedOffer || promoActive
+  );
+
   return (
     <>
       <style>{`
+
         /* PREMIUM GOLD CTA */
 
         .premium-cta {
@@ -598,6 +662,41 @@ export default function App() {
           transform: scale(.98);
         }
 
+        /* PROMO BASIC + EA */
+
+        .limited-offer {
+          margin: 12px auto;
+          padding: 10px 15px;
+          width: fit-content;
+          max-width: 100%;
+          text-align: center;
+          color: #fff;
+          background: linear-gradient(
+            135deg,
+            #a51d1d,
+            #e04424
+          );
+          border: 1px solid #ffbd72;
+          border-radius: 9px;
+          font-size: 11px;
+          font-weight: 800;
+          line-height: 1.7;
+          letter-spacing: .5px;
+          box-shadow:
+            0 4px 15px rgba(220,55,30,.2);
+        }
+
+        .limited-offer strong {
+          font-size: 12px;
+        }
+
+        .ea-description {
+          color: #e7c477;
+          font-size: 11px;
+          line-height: 1.6;
+          margin-top: 5px;
+        }
+
         @media (max-width: 600px) {
           .premium-cta {
             max-width: 100%;
@@ -637,7 +736,13 @@ export default function App() {
           .premium-cta-arrow {
             font-size: 20px;
           }
+
+          .limited-offer {
+            font-size: 10px;
+            padding: 9px 12px;
+          }
         }
+
       `}</style>
 
       {/* BACKGROUND */}
@@ -852,7 +957,7 @@ export default function App() {
           />
 
           <div className="reg-list">
-            {PACKAGES.map((pkg) => (
+            {visiblePackages.map((pkg) => (
               <div
                 className={
                   "reg-card" +
@@ -860,9 +965,22 @@ export default function App() {
                 }
                 key={pkg.id}
               >
+
                 {pkg.featured && (
                   <div className="price-badge">
                     {x.popular}
+                  </div>
+                )}
+
+                {/* PROMO SAMPAI AKHIR DESEMBER */}
+
+                {pkg.limitedOffer && promoActive && (
+                  <div className="limited-offer">
+                    🔥 PROMO TERBATAS
+                    <br />
+                    <strong>
+                      HANYA SAMPAI 31 DESEMBER 2026!
+                    </strong>
                   </div>
                 )}
 
@@ -877,6 +995,20 @@ export default function App() {
                 <div className="price">
                   {pkg.price}
                 </div>
+
+                {pkg.id === "ea" && (
+                  <div className="ea-description">
+                    MT5 kamu entry otomatis mengikuti
+                    signal dari AI Assistant.
+                  </div>
+                )}
+
+                {pkg.id === "basic_ea" && (
+                  <div className="ea-description">
+                    Paket BASIC lengkap ditambah EA
+                    untuk entry otomatis melalui MT5.
+                  </div>
+                )}
 
                 <div className="package-features">
                   {(pkg.features[lang] || pkg.features.id).map(
@@ -894,20 +1026,28 @@ export default function App() {
                 <a
                   className="reg-button"
                   href={
-                    pkg.id === "trial"
-                      ? BOT_LINK
-                      : `${BOT_LINK}?start=${pkg.start}`
+                    pkg.activationUrl ||
+                    `${BOT_LINK}?start=${pkg.start}`
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={
-                    pkg.id === "trial"
-                      ? undefined
-                      : track("paid")
-                  }
+                  onClick={track("paid")}
                 >
-                  {x.buy}
+                  {pkg.id === "ea"
+                    ? lang === "en"
+                      ? "ACTIVATE EA — CLICK HERE"
+                      : lang === "zh"
+                      ? "激活EA — 点击这里"
+                      : "AKTIFKAN EA — KLIK DI SINI"
+                    : pkg.id === "basic_ea"
+                    ? lang === "en"
+                      ? "ACTIVATE BASIC + EA"
+                      : lang === "zh"
+                      ? "激活 BASIC + EA"
+                      : "AKTIFKAN BASIC + EA"
+                    : x.buy}
                 </a>
+
               </div>
             ))}
           </div>
